@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep demonstration state in a shared browser-session React provider; no persistence or model calls, so the privacy-focused prototype never sends document contents to a server.
+- Put workspace and product presentation in reusable modules outside route files; each leaf route owns its specific metadata for safe route splitting and sharing.
+- Keep simulation stages, file validation and report composition in a browser-safe pure module; this creates a testable boundary for a future local agent service.

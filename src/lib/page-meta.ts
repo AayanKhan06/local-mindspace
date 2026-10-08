@@ -1,0 +1,1 @@
+export function pageMeta(title:string,description:string){return {meta:[{title:`${title} — Agentic AI Workbench`},{name:'description',content:description},{property:'og:title',content:`${title} — Agentic AI Workbench`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
