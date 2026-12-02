@@ -40,14 +40,15 @@ function useStoreValue() {
   toast.success(`${accepted.length} document${accepted.length===1?'':'s'} added to this session.`);
  }
 
- function start() {
+  function start(objectiveOverride?:string) {
   if(running)return;
-  if(!goal.trim()){toast.error('Enter a goal for your AI team.');return;}
+   const objective=(objectiveOverride??goal).trim();
+   if(!objective){toast.error('Enter a goal for your AI team.');return;}
+   setGoal(objective);
   const id=crypto.randomUUID();
   activeRunId.current=id;
   approvedGates.current=new Set();
   const sources=documents.map(d=>d.name);
-  const objective=goal;
   const created=new Date().toLocaleString();
   setRunning(true);
   setStep(0);
